@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babyyy ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        width: 320px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h2 {
+        color: #ff4d6d;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        background-color: #e63950;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #ccc;
+        position: absolute;
+    }
+
+    .heart {
+        font-size: 40px;
+        animation: float 2s infinite ease-in-out;
+    }
+
+    .heartRain {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="heart">💖</div>
+    <h2>Babyyy, will you be my Valentine? 🥺</h2>
+    <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😜</button>
+</div>
+
+<script>
+function yesClicked() {
+    document.querySelector(".card").innerHTML = `
+        <div class="heart">💞</div>
+        <h2>Yayyyy Babyyy!!! ❤️<br>
+        You just made me the happiest person alive 🥰</h2>
+        <p>I promise to always make you smile 💕</p>
+    `;
+    startHearts();
+}
+
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    const card = document.querySelector(".card");
+    const maxX = card.clientWidth - button.clientWidth - 20;
+    const maxY = card.clientHeight - button.clientHeight - 20;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    button.style.left = randomX + "px";
+    button.style.top = randomY + "px";
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heartRain");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
